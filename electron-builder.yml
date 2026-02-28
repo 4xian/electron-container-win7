@@ -1,0 +1,67 @@
+appId: com.container.app
+productName: ElectronContainer
+copyright: Copyright © 2026
+
+directories:
+  buildResources: build
+  output: dist
+
+files:
+  - electron/**
+  - package.json
+
+# 将 public 目录复制到安装包 resources/public
+extraResources:
+  - from: 'public'
+    to: 'public'
+    filter:
+      - '**/*'
+
+win:
+  target:
+    - target: nsis
+      # arch:
+      #   - x64
+      #   - ia32
+  icon: build/icon.ico
+  artifactName: ${name}-${version}-win-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  deleteAppDataOnUninstall: false
+  differentialPackage: false
+  installerLanguages:
+    - zh_CN
+    - en_US
+
+linux:
+  target:
+    - target: deb
+      arch:
+        - x64
+        - arm64
+    - target: rpm
+      arch:
+        - x64
+        - arm64
+  icon: build/icon.png
+  category: Network
+  artifactName: ${name}-${version}-linux-${arch}.${ext}
+
+deb:
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+
+publish:
+  provider: generic
+  url: http://localhost:5173

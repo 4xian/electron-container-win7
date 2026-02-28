@@ -1,0 +1,56 @@
+{
+  "name": "electron-container",
+  "version": "1.0.0",
+  "description": "Electron 网页容器",
+  "main": "electron/main.js",
+  "author": {
+    "name": "Jian",
+    "email": "Jian@example.com"
+  },
+  "homepage": "https://example.com",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/set-encoding.mjs && npx --no-install electron .",
+    "pack:win": "electron-builder --win --x64 --config.directories.output=dist/win",
+    "pack:win7": "electron-builder --win --ia32 --config.directories.output=dist/win7",
+    "pack:win-all": "npm run pack:win && npm run pack:win7",
+    "pack:linux": "electron-builder --linux deb rpm --x64 --config.directories.output=dist/linux-x64",
+    "pack:linux-arm64": "electron-builder --linux deb rpm --arm64 --config.directories.output=dist/linux-arm64",
+    "pack:linux-all": "npm run pack:linux && npm run pack:linux-arm64",
+    "pack:all": "npm run pack:win && npm run pack:win7 && npm run pack:linux && npm run pack:linux-arm64",
+    "docker:linux-base": "docker build -f Dockerfile.base -t electron-container-linux-base .",
+    "docker:win-base": "docker build -f Dockerfile.win.base -t electron-container-win-base .",
+    "docker:all-base": "npm run docker:linux-base && npm run docker:win-base",
+    "docker:save-linux": "docker save electron-container-linux-base -o electron-container-linux-base.tar",
+    "docker:save-win": "docker save electron-container-win-base -o electron-container-win-base.tar",
+    "docker:save-all": "npm run docker:save-linux && npm run docker:save-win",
+    "docker:load-linux": "docker load -i electron-container-linux-base.tar",
+    "docker:load-win": "docker load -i electron-container-win-base.tar",
+    "docker:load-all": "npm run docker:load-linux && npm run docker:load-win",
+    "docker:linux-x64": "docker compose up linux-x64",
+    "docker:linux-arm64": "docker compose up linux-arm64",
+    "docker:linux-all": "docker compose up linux-x64 linux-arm64",
+    "docker:win": "docker compose up win-x64",
+    "docker:win7": "docker compose up win-win7",
+    "docker:win-all": "docker compose up win-x64 win-win7",
+    "docker:all": "docker compose up",
+    "lint": "eslint electron scripts --fix",
+    "format": "prettier --write \"electron/**/*.js\" \"scripts/**/*.mjs\""
+  },
+  "dependencies": {
+    "electron-log": "^4.4.8",
+    "electron-store": "^8.2.0",
+    "electron-updater": "^6.8.3",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^2.27.0",
+    "electron": "22.3.27",
+    "electron-builder": "^26.8.1",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

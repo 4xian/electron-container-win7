@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tar
+cache/electron/
+cache/electron-builder/
+logs/
+.opencode

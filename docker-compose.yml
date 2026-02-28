@@ -1,0 +1,62 @@
+services:
+  # Linux x64：打包 deb + rpm（x64）→ dist/linux-x64/
+  linux-x64:
+    image: electron-container-linux-base
+    volumes:
+      - ./:/app
+      - linux-x64-modules:/app/node_modules
+      - ./dist/linux-x64:/app/dist/linux-x64
+    command:
+      [
+        "sh",
+        "-c",
+        "npm install && chmod +x node_modules/.bin/* && npx electron-builder --linux deb rpm --x64 --config.directories.output=/tmp/dist-linux-x64 && cp -rf /tmp/dist-linux-x64/. /app/dist/linux-x64/",
+      ]
+
+  # Linux arm64：打包 deb + rpm（arm64）→ dist/linux-arm64/
+  linux-arm64:
+    image: electron-container-linux-base
+    volumes:
+      - ./:/app
+      - linux-arm64-modules:/app/node_modules
+      - ./dist/linux-arm64:/app/dist/linux-arm64
+    command:
+      [
+        "sh",
+        "-c",
+        "npm install && chmod +x node_modules/.bin/* && npx electron-builder --linux deb rpm --arm64 --config.directories.output=/tmp/dist-linux-arm64 && cp -rf /tmp/dist-linux-arm64/. /app/dist/linux-arm64/",
+      ]
+
+  # Windows 10 x64：打包 nsis x64 → dist/win/
+  win-x64:
+    image: electron-container-win-base
+    volumes:
+      - ./:/app
+      - win-x64-modules:/app/node_modules
+      - ./dist/win:/app/dist/win
+    command:
+      [
+        "sh",
+        "-c",
+        "wineboot --init && npm install && chmod +x node_modules/.bin/* && npx electron-builder --win --x64 --config.directories.output=/tmp/dist-win && cp -rf /tmp/dist-win/. /app/dist/win/",
+      ]
+
+  # Windows 7 ia32：打包 nsis → dist/win7/
+  win-win7:
+    image: electron-container-win-base
+    volumes:
+      - ./:/app
+      - win-win7-modules:/app/node_modules
+      - ./dist/win7:/app/dist/win7
+    command:
+      [
+        "sh",
+        "-c",
+        "wineboot --init && npm install && chmod +x node_modules/.bin/* && npx electron-builder --win --ia32 --config.directories.output=/tmp/dist-win7 && cp -rf /tmp/dist-win7/. /app/dist/win7/",
+      ]
+
+volumes:
+  linux-x64-modules:
+  linux-arm64-modules:
+  win-x64-modules:
+  win-win7-modules:

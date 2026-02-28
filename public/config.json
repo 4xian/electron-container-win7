@@ -1,0 +1,6 @@
+{
+  "appName": "Electron Container",
+  "webUrl": "https://192.168.11.225:8039/",
+  "updateUrl": "https://192.168.11.225:8039/linux-arm64/",
+  "ignoreCert": true
+}

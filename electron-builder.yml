@@ -62,6 +62,38 @@ deb:
     - libatspi2.0-0
     - libuuid1
 
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  icon: build/icon.icns
+  category: public.app-category.utilities
+  entitlementsInherit: build/entitlements.mac.plist
+  entitlements: build/entitlements.mac.plist
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  artifactName: ${name}-${version}-mac-${arch}.${ext}
+
+dmg:
+  sign: false
+  title: ${productName} ${version}
+  icon: build/icon.icns
+  # background: build/dmg-background.png
+  contents:
+    - x: 410
+      y: 150
+      type: link
+      path: /Applications
+    - x: 130
+      y: 150
+      type: file
+
 publish:
   provider: generic
   url: http://localhost:5173
